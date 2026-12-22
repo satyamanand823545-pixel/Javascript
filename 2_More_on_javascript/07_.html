@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey There!</title>
+</head>
+<body style="background-color: black; color: #fff;">
+    
+    
+</body>
+<script>
+    const div = document.createElement('div');
+    // creating a new div element using the createElement method of the document object.
+    console.log(div);
+    div.id = Math.round(Math.random() * 10 + 1); 
+    // assigning a random id to the div element using Math.random() method.
+    div.setAttribute("title", "Generated Title")
+    // setting an attribute "title" with the value "Generated Title" 
+    // to the div element using the setAttribute method.
+    div.style.backgroundColor = "purple"; 
+    div.style.padding = "12px";
+    // below is a type of text node, which is a child of the div element.
+    //  It can be used to add text content to the div.
+    // div.innerText = "small javascript";
+    // Below is another way to add text content to the div element using createTextNode method.
+    const addText = document.createTextNode("CAPITAL JAVASCRIPT");
+    div.appendChild(addText) // appending the text node to the div element
+
+    document.body.appendChild(div); // appending the div element to the body of the document
+    
+</script>
+</html>

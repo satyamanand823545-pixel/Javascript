@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Flowing Cyber-Arcade Background */
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+    background: linear-gradient(-45deg, #0b0719, #1f1147, #0f172a, #3b0764);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+    overflow-x: hidden;
+}
+
+/* Ambient Floating Neon Orbs */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(105px);
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background: #ff0080;
+    top: 8%;
+    left: 10%;
+    animation: floatGlow 9s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #00dfd8;
+    bottom: 8%;
+    right: 10%;
+    animation: floatGlow 11s ease-in-out infinite alternate-reverse;
+}
+
+/* Glassmorphic Card with Rotating Gradient Border */
+#main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 470px;
+    padding: 34px 32px;
+    border-radius: 26px;
+    border: 2.5px solid transparent;
+    background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(28, 21, 68, 0.84)) padding-box,
+        conic-gradient(from var(--angle), #00dfd8, #7928ca, #ff0080, #fbbf24, #00dfd8) border-box;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(121, 40, 202, 0.25);
+    animation:
+        cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        spinBorder 5s linear infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#main:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 32px 65px rgba(0, 0, 0, 0.7),
+        0 0 55px rgba(0, 223, 216, 0.3);
+}
+
+/* Heading Banner */
+#heading {
+    text-align: center;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#heading h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #00dfd8, #a855f7, #ff0080, #fbbf24, #00dfd8);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleShimmer 4.5s linear infinite;
+}
+
+/* Instruction Subtitles inside #main */
+#main > p {
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+#main > p:nth-of-type(1) {
+    color: #e2e8f0;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+#main > p:nth-of-type(2) {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 22px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 999px;
+}
+
+/* Hide <br> so CSS handles spacing cleanly */
+#main > br {
+    display: none;
+}
+
+/* Form Layout */
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.form label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+    transition: color 0.3s ease;
+}
+
+.form:focus-within label {
+    color: #00dfd8;
+}
+
+/* Center-Aligned Glowing Number Input */
+.guessField {
+    width: 100%;
+    padding: 15px 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 3px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: all 0.3s ease;
+}
+
+.guessField::-webkit-inner-spin-button,
+.guessField::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.guessField:hover:not(:disabled) {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.guessField:focus {
+    border-color: #00dfd8;
+    background: rgba(0, 223, 216, 0.08);
+    box-shadow: 0 0 22px rgba(0, 223, 216, 0.35);
+    transform: scale(1.02);
+}
+
+.guessField:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient Submit Button */
+.guessSubmit {
+    width: 100%;
+    margin-top: 2px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff0080, #7928ca, #00dfd8);
+    background-size: 200% auto;
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.35);
+    transition: all 0.35s ease;
+}
+
+.guessSubmit:hover:not(:disabled) {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 223, 216, 0.45);
+}
+
+.guessSubmit:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+}
+
+.guessSubmit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(40%);
+    box-shadow: none;
+}
+
+/* Scoreboard / Result Panel */
+.result {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.result p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Previous Guesses Pill */
+.guesses:not(:empty) {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #3bf838;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    word-break: break-word;
+}
+
+/* Remaining Attempts Gold Counter Badge */
+.lastguesses:not(:empty) {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fbbf24;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+}
+
+/* Dynamic High / Low / Win Feedback Banner */
+.lowOrHigh:empty {
+    display: none;
+}
+
+.lowOrHigh:not(:empty) {
+    justify-content: center;
+    text-align: center;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.22), rgba(0, 223, 216, 0.22));
+    border: 1px solid rgba(0, 223, 216, 0.45);
+    box-shadow: 0 0 22px rgba(0, 223, 216, 0.2);
+    animation: popFeedback 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pre-styled Restart Button if JS appends #newGame inside .result */
+#newGame {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0b0719;
+    background: linear-gradient(90deg, #00f5d4, #38bdf8);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 245, 212, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#newGame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 245, 212, 0.55);
+}
+
+/* Keyframe Animations */
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, -30px) scale(1.15); }
+}
+
+@keyframes spinBorder {
+    to { --angle: 360deg; }
+}
+
+@keyframes titleShimmer {
+    to { background-position: 250% center; }
+}
+
+@keyframes cardEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(32px) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes popFeedback {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    #main {
+        padding: 26px 20px;
+    }
+    #heading h1 {
+        font-size: 1.38rem;
+    }
+    .guessField {
+        font-size: 1.25rem;
+    }
+}
+
+/* Red glowing badge when 3 or fewer guesses remain */
+.lastguesses.danger:not(:empty) {
+    color: #ff002f;
+    background: rgba(255, 0, 47, 0.18);
+    border-color: rgba(255, 0, 47, 0.6);
+    box-shadow: 0 0 16px rgba(255, 0, 47, 0.45);
+    animation: dangerPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+/* Confetti popper pieces */
+.confetti {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 14px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 999;
+    animation: popperBurst var(--d, 1.8s) cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes popperBurst {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    35% {
+        transform: translate(calc(-50% + var(--x) * 0.7), calc(-50% + var(--y-up))) rotate(calc(var(--r) * 0.5)) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y-down))) rotate(var(--r)) scale(0.4);
+        opacity: 0;
+    }
+}

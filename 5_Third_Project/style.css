@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@500;600&display=swap');
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Deep Animated Gradient Canvas */
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(-45deg, #090a1a, #1b1464, #0f172a, #2c0735);
+    background-size: 400% 400%;
+    animation: bgShift 14s ease infinite;
+    overflow: hidden;
+}
+
+/* Floating Ambient Neon Orbs */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.55;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background: #ff0080;
+    top: 12%;
+    left: 15%;
+    animation: floatOrb 8s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #00dfd8;
+    bottom: 12%;
+    right: 15%;
+    animation: floatOrb 10s ease-in-out infinite alternate-reverse;
+}
+
+/* Glassmorphic Clock Card with Spinning Neon Border */
+#main {
+    position: relative;
+    z-index: 1;
+    min-width: 340px;
+    padding: 40px 48px;
+    text-align: center;
+    border-radius: 26px;
+    border: 2.5px solid transparent;
+    background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(30, 27, 75, 0.78)) padding-box,
+        conic-gradient(from var(--angle), #00dfd8, #7928ca, #ff0080, #ffd700, #00dfd8) border-box;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(0, 223, 216, 0.2);
+    animation:
+        cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        rotateBorder 4.5s linear infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#main:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+        0 35px 70px rgba(0, 0, 0, 0.75),
+        0 0 55px rgba(255, 0, 128, 0.35);
+}
+
+/* "Local Time" Label with Live Pulsing Dot */
+#main h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+    margin-bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#main h4::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #00f5d4;
+    box-shadow: 0 0 12px #00f5d4;
+    animation: livePulse 1.5s ease-in-out infinite;
+}
+
+/* Glowing Digital Clock Display */
+#clock {
+    position: relative;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-variant-numeric: tabular-nums;
+    min-height: 92px;
+    min-width: 280px;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    color: #00f5d4;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(0, 245, 212, 0.25);
+    box-shadow:
+        inset 0 4px 20px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(0, 245, 212, 0.15);
+    text-shadow:
+        0 0 10px rgba(0, 245, 212, 0.85),
+        0 0 26px rgba(121, 40, 202, 0.8);
+    animation: neonColorCycle 6s ease-in-out infinite;
+}
+
+@keyframes neonColorCycle {
+    0%, 100% {
+        color: #00f5d4;
+        text-shadow: 0 0 12px rgba(0, 245, 212, 0.9), 0 0 28px rgba(0, 245, 212, 0.5);
+    }
+    50% {
+        color: #ff4ecd;
+        text-shadow: 0 0 12px rgba(255, 78, 205, 0.9), 0 0 28px rgba(121, 40, 202, 0.6);
+    }
+}
+
+/* Keyframe Animations */
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(45px, -35px) scale(1.15); }
+}
+
+@keyframes rotateBorder {
+    to { --angle: 360deg; }
+}
+
+@keyframes shimmerDigits {
+    to { background-position: 250% center; }
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 12px #00f5d4;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.45;
+        box-shadow: 0 0 22px #00f5d4;
+    }
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile Adjustment */
+@media (max-width: 480px) {
+    #main {
+        min-width: auto;
+        width: 100%;
+        padding: 30px 20px;
+    }
+    #clock {
+        min-width: auto;
+        padding: 16px 14px;
+        letter-spacing: 2px;
+    }
+}

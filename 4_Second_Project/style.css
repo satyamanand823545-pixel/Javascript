@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Animated custom property for rotating neon border */
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Flowing Cyber-Gradient Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e, #4a00e0);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+    overflow-x: hidden;
+}
+
+/* Glassmorphic Card with Rotating Gradient Border */
+#main {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px 32px;
+    border-radius: 24px;
+    border: 2.5px solid transparent;
+    background: 
+        linear-gradient(145deg, rgba(17, 24, 39, 0.88), rgba(30, 27, 75, 0.82)) padding-box,
+        conic-gradient(from var(--angle), #ff0080, #7928ca, #00dfd8, #ff4d4d, #ff0080) border-box;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(121, 40, 202, 0.25);
+    animation: 
+        cardPopIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        spinBorder 5s linear infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#main:hover {
+    transform: translateY(-6px);
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.65),
+        0 0 50px rgba(0, 223, 216, 0.3);
+}
+
+/* Shimmering Gradient Heading */
+#main h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #00dfd8, #ff0080, #ffd700, #00dfd8);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: textShimmer 4s linear infinite;
+}
+
+/* Form Layout */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Input Rows (Height & Weight) */
+form > p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+form > p label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    letter-spacing: 0.4px;
+    transition: color 0.3s ease;
+}
+
+form > p:focus-within label {
+    color: #00dfd8;
+}
+
+/* Sleek Neon-Focus Inputs */
+input[type="number"] {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 1rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Remove default number arrows for a cleaner look */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input[type="number"]:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+input[type="number"]:focus {
+    border-color: #00dfd8;
+    background: rgba(0, 223, 216, 0.08);
+    box-shadow: 0 0 18px rgba(0, 223, 216, 0.35);
+    transform: scale(1.01);
+}
+
+/* Gradient Button with Glossy Shine Sweep */
+button {
+    position: relative;
+    margin-top: 6px;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(90deg, #ff0080, #7928ca, #00dfd8);
+    background-size: 200% auto;
+    box-shadow: 0 10px 25px rgba(255, 0, 128, 0.35);
+    transition: all 0.4s ease;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+button:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 223, 216, 0.45);
+}
+
+button:hover::before {
+    left: 130%;
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Dynamic Results Box (Stays hidden until JS adds content) */
+#results:not(:empty) {
+    margin-top: 4px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0, 223, 216, 0.18), rgba(255, 0, 128, 0.18));
+    border: 1px solid rgba(0, 223, 216, 0.45);
+    box-shadow: 0 0 20px rgba(0, 223, 216, 0.2);
+    animation: resultPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#result2:not(:empty) {
+    margin-top: 4px;
+    padding: 16px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0, 223, 216, 0.18), rgba(255, 0, 128, 0.18));
+    border: 1px solid rgba(0, 223, 216, 0.45);
+    box-shadow: 0 0 20px rgba(0, 223, 216, 0.2);
+    animation: resultPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Weight Guide Section */
+#weight-guide {
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#weight-guide h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 14px;
+    color: #e2e8f0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+#weight-guide p {
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 4px solid transparent;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+#weight-guide p:last-child {
+    margin-bottom: 0;
+}
+
+/* Color-Coded Guide Badges */
+#weight-guide p:nth-of-type(1) {
+    border-left-color: #38bdf8;
+    color: #bae6fd;
+}
+
+#weight-guide p:nth-of-type(2) {
+    border-left-color: #34d399;
+    color: #a7f3d0;
+}
+
+#weight-guide p:nth-of-type(3) {
+    border-left-color: #fb7185;
+    color: #fecdd3;
+}
+
+#weight-guide p:hover {
+    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Keyframe Animations */
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes spinBorder {
+    to { --angle: 360deg; }
+}
+
+@keyframes textShimmer {
+    to { background-position: 200% center; }
+}
+
+@keyframes cardPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes resultPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    #main {
+        padding: 26px 20px;
+    }
+    #main h1 {
+        font-size: 1.65rem;
+    }
+}
