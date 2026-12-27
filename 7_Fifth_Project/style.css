@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap');
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Lets JS background-color changes shine through with smooth color morphing */
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background-color 0.6s ease;
+    overflow: hidden;
+}
+
+/* Subtle transparent vignette so every random color looks deep and polished */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Glassmorphic Card with Rotating Neon Border */
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 34px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 18px;
+    align-items: center;
+    border-radius: 26px;
+    border: 2.5px solid transparent;
+    background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(28, 21, 68, 0.78)) padding-box,
+        conic-gradient(from var(--angle), #00f5a0, #00d9f5, #a855f7, #ff0080, #fbbf24, #00f5a0) border-box;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(121, 40, 202, 0.25);
+    animation:
+        cardPopIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        spinBorder 4.5s linear infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+main:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 32px 70px rgba(0, 0, 0, 0.65),
+        0 0 55px rgba(0, 217, 245, 0.3);
+}
+
+/* Shimmering Full-Width Heading */
+main h1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.25rem, 5vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    background: linear-gradient(90deg, #00f5a0, #00d9f5, #a855f7, #ff0080, #fbbf24, #00f5a0);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleShimmer 4.5s linear infinite;
+}
+
+/* Shared Animated Button Base */
+button {
+    position: relative;
+    padding: 15px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    overflow: hidden;
+    background-size: 200% auto;
+    transition: all 0.35s ease;
+}
+
+/* Glossy Shine Sweep on Hover */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+button:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+}
+
+button:hover::before {
+    left: 130%;
+}
+
+button:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+/* Start Button (Emerald -> Electric Cyan) */
+#start {
+    background-image: linear-gradient(90deg, #00b09b, #00f5a0, #00d9f5);
+    color: #071b1c;
+    box-shadow: 0 10px 26px rgba(0, 245, 160, 0.35);
+}
+
+#start:hover {
+    box-shadow: 0 14px 34px rgba(0, 217, 245, 0.55);
+}
+
+/* Stop Button (Coral Red -> Neon Magenta) */
+#stop {
+    background-image: linear-gradient(90deg, #ff416c, #ff4b2b, #ff0080);
+    box-shadow: 0 10px 26px rgba(255, 65, 108, 0.38);
+}
+
+#stop:hover {
+    box-shadow: 0 14px 34px rgba(255, 0, 128, 0.55);
+}
+
+/* Keyframe Animations */
+@keyframes spinBorder {
+    to { --angle: 360deg; }
+}
+
+@keyframes titleShimmer {
+    to { background-position: 250% center; }
+}
+
+@keyframes cardPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 480px) {
+    main {
+        padding: 32px 22px;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    main h1 {
+        margin-bottom: 10px;
+    }
+}

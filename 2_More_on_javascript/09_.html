@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events in JS</title>
+</head>
+<body style="background-color: #000000; color: aliceblue; margin: 0%; padding: 0%;">
+    <div id="main">
+        <h1>Amazing Images</h1>
+        <ul id="images">
+            <li><img id="captain" width="200px" src="captain america.jpg" alt=""></li>
+            <li><img id="doom" width="200px" src="doom.jpg" alt=""></li>
+            <li><img id="spiderman" width="200px" src="spidermanl.jpg" alt=""></li>
+            <li><img id="iron man" width="200px" src="iron man.jpg" alt=""></li>
+            <li><img id="hulk" width="200px" src="hulk.jpg" alt=""></li>
+            <li><img id="thor" width="200px" src="thor.jpg" alt=""></li>
+            <li><a id="google" style="color: aliceblue;" href="https://www.google.com/">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    // document.getElementById('doom').onclick = function() {
+    //     alert('Doom');
+    // }
+    
+    // attachEvent()
+    // jQuery - on
+
+    // type, timestamp, defaultPrevented,
+    // target, toElement, srcElment, currentElement,
+    // clieltX, clientY, screenX, screenY, 
+    // altkey, ctrlkey, shiftkey, keyCode
+
+    // document.getElementById('doom').addEventListener('click',function(e){
+    //     alert("Doom is back");
+    //     console.log(e);        
+    // },false);
+
+    // document.getElementById('images').addEventListener('click',function(e){
+    //     alert("clicked inside ul");
+    // },false); 
+
+    // false --> bubling(from inner to outer)
+    // true --> capturing(from outer to inner)
+
+    // document.getElementById('spiderman').addEventListener('click',function(e){
+    //     alert("SPIDERMAN");
+    //     e.stopPropagation(); // isse bubling stop ho jata h..
+    // },false); // yaha agar "false" rha or upar agar "true" to capturing hi hoga...
+
+    // or niche agar "true" rha or upar "false" rha to bubling hi hoga... 
+
+    // document.getElementById('google').addEventListener('click', function(e) {
+    //     e.preventDefault();
+    //     e.stopPropagation();
+    //     console.log(e);        
+    // })
+
+    document.querySelector('#images').addEventListener
+    ('click' ,function(e) {
+        // console.log(e.target.parentNode);
+        // let removeit = e.target.parentNode
+        // removeit.remove();
+        console.log(e.target.tagName);
+        if(e.target.tagName === 'IMG'){
+            console.log(e.target.id);
+            let removeit = e.target.parentNode
+            removeit.remove();   
+        }
+    })
+
+</script>
+</html>
